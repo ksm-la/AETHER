@@ -13,8 +13,8 @@ android {
         applicationId = "io.github.aethermusic"
         minSdk = 26
         targetSdk = 36
-        versionCode = 8
-        versionName = "1.2.4"
+        versionCode = 9
+        versionName = "1.2.5"
         buildConfigField("String", "GITHUB_RELEASES_REPO", "\"ksm-la/AETHER\"")
 
         vectorDrawables {

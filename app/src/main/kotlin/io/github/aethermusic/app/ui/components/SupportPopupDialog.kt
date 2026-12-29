@@ -14,7 +14,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.LocalCafe
+import androidx.compose.material.icons.rounded.Share
+import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
@@ -39,6 +40,7 @@ import io.github.aethermusic.app.ui.theme.AetherColors
 /**
  * Voluntary Liquid Glass Support AETHER popup shown on first launch after install
  * and once after each successful app update (unless Don't Show Again was selected).
+ * Promotes Star on GitHub and Share — zero ads, payments, paywalls, or locked features.
  * Never interrupts active playback.
  */
 @Composable
@@ -46,7 +48,8 @@ fun SupportPopupDialog(
     isPostUpdate: Boolean,
     installedVersionName: String,
     accentColor: Color,
-    onSupportNow: () -> Unit,
+    onStarOnGitHub: () -> Unit,
+    onShareApp: () -> Unit,
     onMaybeLater: () -> Unit,
     onDontShowAgain: () -> Unit,
 ) {
@@ -80,10 +83,10 @@ fun SupportPopupDialog(
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(
-                        imageVector = Icons.Rounded.LocalCafe,
+                        imageVector = Icons.Rounded.Star,
                         contentDescription = null,
                         tint = accentColor,
-                        modifier = Modifier.size(26.dp),
+                        modifier = Modifier.size(28.dp),
                     )
                 }
 
@@ -97,13 +100,13 @@ fun SupportPopupDialog(
                 )
 
                 Text(
-                    text = "Enjoying AETHER? You can optionally support its development. Every contribution is appreciated.",
+                    text = "Enjoying AETHER? Star the project on GitHub or share it with friends to help independent open-source development grow.",
                     style = MaterialTheme.typography.bodyMedium.copy(color = AetherColors.TextSecondary),
                     textAlign = TextAlign.Center,
                 )
 
                 Text(
-                    text = "Completely voluntary • No ads, paywalls, or locked features",
+                    text = "100% free & open source • No ads, paywalls, or locked features",
                     style = MaterialTheme.typography.labelSmall.copy(color = accentColor),
                     textAlign = TextAlign.Center,
                 )
@@ -111,7 +114,7 @@ fun SupportPopupDialog(
                 Spacer(Modifier.height(4.dp))
 
                 FilledTonalButton(
-                    onClick = onSupportNow,
+                    onClick = onStarOnGitHub,
                     colors = ButtonDefaults.filledTonalButtonColors(
                         containerColor = accentColor.copy(alpha = 0.28f),
                         contentColor = accentColor,
@@ -119,19 +122,33 @@ fun SupportPopupDialog(
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Icon(
-                        imageVector = Icons.Rounded.LocalCafe,
+                        imageVector = Icons.Rounded.Star,
                         contentDescription = null,
                         modifier = Modifier.size(18.dp),
                     )
                     Spacer(Modifier.width(8.dp))
-                    Text("Support AETHER", fontWeight = FontWeight.Bold)
+                    Text("Star on GitHub", fontWeight = FontWeight.Bold)
                 }
 
                 OutlinedButton(
+                    onClick = onShareApp,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Share,
+                        contentDescription = null,
+                        tint = AetherColors.TextPrimary,
+                        modifier = Modifier.size(18.dp),
+                    )
+                    Spacer(Modifier.width(8.dp))
+                    Text("Share", color = AetherColors.TextPrimary)
+                }
+
+                TextButton(
                     onClick = onMaybeLater,
                     modifier = Modifier.fillMaxWidth(),
                 ) {
-                    Text("Maybe Later", color = AetherColors.TextPrimary)
+                    Text("Maybe Later", color = AetherColors.TextSecondary)
                 }
 
                 TextButton(

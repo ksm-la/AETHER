@@ -592,6 +592,31 @@ fun AetherApp(
                 showSettingsSheet = false
                 showUpdatesSheet = true
             },
+            onStarOnGitHub = {
+                runCatching {
+                    val repoUrl = "https://github.com/${updateState.repoSlug.ifBlank { BuildConfig.GITHUB_RELEASES_REPO }}"
+                    val intent = android.content.Intent(android.content.Intent.ACTION_VIEW, Uri.parse(repoUrl))
+                        .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+                    context.startActivity(intent)
+                }.onFailure {
+                    scope.launch { snackbarHostState.showSnackbar("Unable to open GitHub in browser.") }
+                }
+            },
+            onShareApp = {
+                runCatching {
+                    val repoUrl = "https://github.com/${updateState.repoSlug.ifBlank { BuildConfig.GITHUB_RELEASES_REPO }}"
+                    val sendIntent = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
+                        type = "text/plain"
+                        putExtra(
+                            android.content.Intent.EXTRA_TEXT,
+                            "Check out AETHER — an open-source Android music & video player with Liquid Glass UI, offline AI, and zero ads: $repoUrl",
+                        )
+                    }
+                    context.startActivity(android.content.Intent.createChooser(sendIntent, "Share AETHER"))
+                }.onFailure {
+                    scope.launch { snackbarHostState.showSnackbar("Unable to open share sheet.") }
+                }
+            },
             onOpenAboutDisclaimer = {
                 showSettingsSheet = false
                 showAboutDisclaimerSheet = true
@@ -669,13 +694,38 @@ fun AetherApp(
             isPostUpdate = (supportLastShownVersionCode ?: -1) > 0,
             installedVersionName = BuildConfig.VERSION_NAME,
             accentColor = ambientPalette.accent,
-            onSupportNow = {
+            onStarOnGitHub = {
                 supportDismissedThisSession = true
                 scope.launch {
                     preferences.setSupportLastShownVersionCode(BuildConfig.VERSION_CODE)
                 }
-                scrollSettingsToSupport = true
-                showSettingsSheet = true
+                runCatching {
+                    val repoUrl = "https://github.com/${updateState.repoSlug.ifBlank { BuildConfig.GITHUB_RELEASES_REPO }}"
+                    val intent = android.content.Intent(android.content.Intent.ACTION_VIEW, Uri.parse(repoUrl))
+                        .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+                    context.startActivity(intent)
+                }.onFailure {
+                    scope.launch { snackbarHostState.showSnackbar("Unable to open GitHub in browser.") }
+                }
+            },
+            onShareApp = {
+                supportDismissedThisSession = true
+                scope.launch {
+                    preferences.setSupportLastShownVersionCode(BuildConfig.VERSION_CODE)
+                }
+                runCatching {
+                    val repoUrl = "https://github.com/${updateState.repoSlug.ifBlank { BuildConfig.GITHUB_RELEASES_REPO }}"
+                    val sendIntent = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
+                        type = "text/plain"
+                        putExtra(
+                            android.content.Intent.EXTRA_TEXT,
+                            "Check out AETHER — an open-source Android music & video player with Liquid Glass UI, offline AI, and zero ads: $repoUrl",
+                        )
+                    }
+                    context.startActivity(android.content.Intent.createChooser(sendIntent, "Share AETHER"))
+                }.onFailure {
+                    scope.launch { snackbarHostState.showSnackbar("Unable to open share sheet.") }
+                }
             },
             onMaybeLater = {
                 supportDismissedThisSession = true

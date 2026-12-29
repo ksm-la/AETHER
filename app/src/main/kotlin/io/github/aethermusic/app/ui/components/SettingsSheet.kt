@@ -4,9 +4,7 @@ import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -30,9 +28,10 @@ import androidx.compose.material.icons.rounded.Equalizer
 import androidx.compose.material.icons.rounded.FileDownload
 import androidx.compose.material.icons.rounded.FileUpload
 import androidx.compose.material.icons.rounded.Gavel
-import androidx.compose.material.icons.rounded.LocalCafe
 import androidx.compose.material.icons.rounded.Logout
 import androidx.compose.material.icons.rounded.NotificationsActive
+import androidx.compose.material.icons.rounded.Share
+import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material.icons.rounded.Sync
 import androidx.compose.material.icons.rounded.SystemUpdate
 import androidx.compose.material3.ButtonDefaults
@@ -41,33 +40,28 @@ import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInParent
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
 import io.github.aethermusic.app.notifications.NotificationPreference
 import io.github.aethermusic.app.ui.glass.LiquidGlassCard
 import io.github.aethermusic.app.ui.theme.AetherColors
@@ -109,11 +103,12 @@ fun SettingsBottomSheet(
     onExportBackup: () -> Unit,
     onImportBackup: () -> Unit,
     onOpenUpdates: () -> Unit = {},
+    onStarOnGitHub: () -> Unit = {},
+    onShareApp: () -> Unit = {},
     onOpenAboutDisclaimer: () -> Unit,
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val scrollState = rememberScrollState()
-    var showEnlargedSupportQr by remember { mutableStateOf(false) }
     var supportSectionY by remember { mutableIntStateOf(0) }
 
     LaunchedEffect(scrollToSupport, supportSectionY) {
@@ -606,7 +601,7 @@ fun SettingsBottomSheet(
                 }
             }
 
-            // Support AETHER section (completely voluntary, unmodified UPI QR)
+            // Support AETHER section (Star on GitHub & Share — 100% free & open source)
             Text(
                 text = "Support AETHER",
                 style = MaterialTheme.typography.titleSmall.copy(color = accentColor),
@@ -619,7 +614,8 @@ fun SettingsBottomSheet(
 
             SupportAetherCard(
                 accentColor = accentColor,
-                onExpandQr = { showEnlargedSupportQr = true },
+                onStarOnGitHub = onStarOnGitHub,
+                onShareApp = onShareApp,
             )
 
             // About & Disclaimer section
@@ -649,7 +645,7 @@ fun SettingsBottomSheet(
                     Spacer(Modifier.width(12.dp))
                     Column(modifier = Modifier.weight(1f)) {
                         Text("Disclaimer & Open-Source License", style = MaterialTheme.typography.titleSmall)
-                        Text("Aether v1.2.4 • Legal notice & GPL-3.0 license", style = MaterialTheme.typography.bodySmall)
+                        Text("Aether v1.2.5 • Legal notice & GPL-3.0 license", style = MaterialTheme.typography.bodySmall)
                     }
                     Icon(
                         imageVector = Icons.Rounded.ChevronRight,
@@ -660,82 +656,14 @@ fun SettingsBottomSheet(
             }
         }
     }
-
-    val context = LocalContext.current
-    val supportQrResId = remember(context) {
-        context.resources.getIdentifier("support_upi_qr", "drawable", context.packageName)
-    }
-
-    if (showEnlargedSupportQr && supportQrResId != 0) {
-        Dialog(onDismissRequest = { showEnlargedSupportQr = false }) {
-            LiquidGlassCard(
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(26.dp),
-                tint = Color(0xFF101522).copy(alpha = 0.94f),
-                blurEnabled = false,
-            ) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(20.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.LocalCafe,
-                            contentDescription = null,
-                            tint = accentColor,
-                            modifier = Modifier.size(20.dp),
-                        )
-                        Text(
-                            text = "Support AETHER",
-                            style = MaterialTheme.typography.titleMedium.copy(
-                                color = accentColor,
-                                fontWeight = FontWeight.Bold,
-                            ),
-                        )
-                    }
-                    Box(
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(18.dp))
-                            .background(Color.White)
-                            .padding(12.dp),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Image(
-                            painter = painterResource(id = supportQrResId),
-                            contentDescription = "UPI QR code to voluntarily support AETHER development",
-                            contentScale = ContentScale.Fit,
-                            modifier = Modifier.size(260.dp),
-                        )
-                    }
-                    Text(
-                        text = "Thank you for supporting AETHER and independent development.",
-                        style = MaterialTheme.typography.bodySmall.copy(color = AetherColors.TextSecondary),
-                        textAlign = TextAlign.Center,
-                    )
-                    TextButton(onClick = { showEnlargedSupportQr = false }) {
-                        Text("Close", color = accentColor, fontWeight = FontWeight.SemiBold)
-                    }
-                }
-            }
-        }
-    }
 }
 
 @Composable
 private fun SupportAetherCard(
     accentColor: Color,
-    onExpandQr: () -> Unit,
+    onStarOnGitHub: () -> Unit,
+    onShareApp: () -> Unit,
 ) {
-    val context = LocalContext.current
-    val supportQrResId = remember(context) {
-        context.resources.getIdentifier("support_upi_qr", "drawable", context.packageName)
-    }
     val adaptiveTint by animateColorAsState(
         targetValue = accentColor.copy(alpha = 0.13f),
         label = "support_card_tint",
@@ -773,70 +701,67 @@ private fun SupportAetherCard(
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(
-                        imageVector = Icons.Rounded.LocalCafe,
+                        imageVector = Icons.Rounded.Star,
                         contentDescription = null,
                         tint = accentColor,
-                        modifier = Modifier.size(21.dp),
+                        modifier = Modifier.size(22.dp),
                     )
                 }
                 Spacer(Modifier.width(12.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Buy Me a Coffee",
+                        text = "Support AETHER",
                         style = MaterialTheme.typography.titleSmall.copy(
                             color = AetherColors.TextPrimary,
                             fontWeight = FontWeight.Bold,
                         ),
                     )
                     Text(
-                        text = "Voluntary UPI support • No minimum",
+                        text = "Open source • Free forever",
                         style = MaterialTheme.typography.labelSmall.copy(color = accentColor),
                     )
                 }
             }
 
             Text(
-                text = "Enjoying AETHER? You can optionally support its development. Every contribution is appreciated.",
+                text = "Enjoying AETHER? Star the project on GitHub or share it with friends to support independent open-source development.",
                 style = MaterialTheme.typography.bodySmall.copy(color = AetherColors.TextSecondary),
                 textAlign = TextAlign.Center,
             )
 
-            if (supportQrResId != 0) {
-                Box(
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(18.dp))
-                        .background(Color.White)
-                        .clickable(onClick = onExpandQr)
-                        .padding(10.dp),
-                    contentAlignment = Alignment.Center,
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                FilledTonalButton(
+                    onClick = onStarOnGitHub,
+                    colors = ButtonDefaults.filledTonalButtonColors(
+                        containerColor = accentColor.copy(alpha = 0.26f),
+                        contentColor = accentColor,
+                    ),
+                    modifier = Modifier.weight(1f),
                 ) {
-                    Image(
-                        painter = painterResource(id = supportQrResId),
-                        contentDescription = "UPI QR code to voluntarily support AETHER development",
-                        contentScale = ContentScale.Fit,
-                        modifier = Modifier.size(204.dp),
+                    Icon(
+                        imageVector = Icons.Rounded.Star,
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp),
                     )
+                    Spacer(Modifier.width(6.dp))
+                    Text("Star on GitHub", fontWeight = FontWeight.Bold, maxLines = 1)
                 }
 
-                Text(
-                    text = "Tap QR to enlarge for easy scanning",
-                    style = MaterialTheme.typography.labelSmall.copy(color = AetherColors.TextMuted),
-                    textAlign = TextAlign.Center,
-                )
-            } else {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(16.dp))
-                        .background(Color.White.copy(alpha = 0.06f))
-                        .padding(horizontal = 14.dp, vertical = 14.dp),
-                    contentAlignment = Alignment.Center,
+                OutlinedButton(
+                    onClick = onShareApp,
+                    modifier = Modifier.weight(1f),
                 ) {
-                    Text(
-                        text = "Support QR asset is excluded from public source builds. Place your own drawable-nodpi/support_upi_qr.png locally when building a personal release.",
-                        style = MaterialTheme.typography.labelSmall.copy(color = AetherColors.TextMuted),
-                        textAlign = TextAlign.Center,
+                    Icon(
+                        imageVector = Icons.Rounded.Share,
+                        contentDescription = null,
+                        tint = AetherColors.TextPrimary,
+                        modifier = Modifier.size(18.dp),
                     )
+                    Spacer(Modifier.width(6.dp))
+                    Text("Share", color = AetherColors.TextPrimary, maxLines = 1)
                 }
             }
 

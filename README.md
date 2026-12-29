@@ -40,8 +40,8 @@ A clean, modular, open-source Android music and video player built with **Kotlin
   - Checks GitHub Releases (`ksm-la/AETHER`) for newer stable versions with optional 6-hour throttled auto-check and Wi-Fi-only downloads.
   - Resumable APK downloads with progress, speed, ETA, pause, resume, retry, and cancel.
   - Verifies **SHA-256 checksum**, **package identity**, **downgrade protection**, and **signing certificate match** before invoking Android's standard installation confirmation (preserving all user data, playlists, history, downloads & AI models).
-- **Voluntary Support**
-  - Completely optional, ad-free, paywall-free support card in Settings with zero locked features.
+- **Support AETHER**
+  - Completely free, ad-free, paywall-free **Star on GitHub** and **Share** actions in Settings and optional post-update popup (zero locked features).
 
 ---
 
@@ -115,8 +115,6 @@ git clone --depth 1 --branch v1.2.0 https://github.com/ggml-org/llama.cpp.git th
 
 The compiled APK is output to:
 `app/build/outputs/apk/debug/app-debug.apk`
-
-> **Private Support QR:** The maintainer's personal UPI QR image is intentionally excluded via `.gitignore`. Public source clones compile cleanly without it; personal builds may optionally place an unmodified PNG at `app/src/main/res/drawable-nodpi/support_upi_qr.png`.
 
 > **Signing Key Safety:** Never commit `.keystore`, `.jks`, `keystore.properties`, or `local.properties`. When shipping updates for existing users, sign every release with the **same keystore** so Android allows in-place upgrades and preserves user data.
 

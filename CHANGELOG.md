@@ -2,6 +2,13 @@
 
 All notable changes to AETHER are documented in this file.
 
+## [1.2.5] - 2026-12-29
+
+### Changed
+- **Removed** the UPI QR code image and coffee/payment UI from Settings and the Support popup.
+- **Added** **Star on GitHub** and **Share** actions to both the **Support AETHER** Liquid Glass card in Settings and the first-install / post-update Support popup (100% free & open source — no ads, paywalls, or locked features).
+- Delivered via the built-in GitHub Releases update system (`ksm-la/AETHER`) using the same package name (`io.github.aethermusic`) and signing certificate for seamless in-place upgrades.
+
 ## [1.2.4] - 2026-12-29
 
 ### Added
