@@ -1,0 +1,3 @@
+-keep class io.github.aethermusic.intelligence.LlamaBridge { *; }
+-keep interface io.github.aethermusic.intelligence.LoadProgressListener { *; }
+-keep class * implements io.github.aethermusic.intelligence.LoadProgressListener { *; }

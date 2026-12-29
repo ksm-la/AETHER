@@ -1,0 +1,62 @@
+# Gradle & build artifacts
+.gradle/
+build/
+**/build/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+*.sha256
+
+# Native & CMake caches / external source checkout
+.externalNativeBuild/
+.cxx/
+**/.cxx/
+third_party/llama.cpp/
+
+# Signing keys & local credentials (NEVER commit these)
+local.properties
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.pem
+*.key
+keystore.properties
+signing.properties
+.env
+.env.*
+credentials*.json
+google-services.json
+service-account*.json
+*secret*
+*token*
+
+# Personal account data, backups & local databases
+aether_backup*.json
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Private UPI QR asset (kept locally for personal signed builds only)
+app/src/main/res/drawable-nodpi/support_upi_qr.png
+**/support_upi_qr.*
+*upi*qr*
+
+# Downloaded offline AI models & runtime weights
+*.gguf
+*.bin
+aether_ai/
+
+# IDE & OS metadata
+.idea/
+*.iml
+.vscode/
+.kotlin/
+*.swp
+.DS_Store
+captures/
+Thumbs.db

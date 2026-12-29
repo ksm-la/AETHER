@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- Strictly scope FileProvider only to verified APK updates; never expose DB, AI models, or offline media -->
+    <files-path
+        name="aether_updates"
+        path="aether_updates/" />
+</paths>
